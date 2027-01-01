@@ -1,0 +1,25 @@
+{
+"name": "GST - Groupe Solutions Techniques",
+"short_name": "GST Store",
+"description": "متجر وخدمات GST - Groupe Solutions Techniques",
+"start_url": "./",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#071020",
+"theme_color": "#0f2b5b",
+"icons": [
+{
+"src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%230f2b5b'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='64' font-weight='900'%3E%3Ctspan fill='%23ef4444'%3EG%3C/tspan%3E%3Ctspan fill='%23ffffff'%3EST%3C/tspan%3E%3C/text%3E%3C/svg%3E",
+"sizes": "192x192",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+},
+{
+"src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='84' fill='%230f2b5b'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='170' font-weight='900'%3E%3Ctspan fill='%23ef4444'%3EG%3C/tspan%3E%3Ctspan fill='%23ffffff'%3EST%3C/tspan%3E%3C/text%3E%3C/svg%3E",
+"sizes": "512x512",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+}
+]
+}
