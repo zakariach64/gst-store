@@ -10,7 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest.json" />
   <title>GST - Groupe Solutions Techniques | المتجر ولوحة التحكم</title>
-  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'><rect width='120' height='60' rx='10' fill='%23ffffff'/><text x='50%25' y='62%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='44' font-weight='900'><tspan fill='%23b91c1c'>G</tspan><tspan fill='%230f2b5b'>S</tspan><tspan fill='%230f2b5b'>T</tspan></text></svg>" />
+  <link id="site-favicon" rel="icon" type="image/png" href="./logo.png" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -121,30 +121,39 @@
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     @media (max-width: 640px) { .grid-2-stack { grid-template-columns: 1fr; } }
 
-    /* الهيدر الرئيسي مع صورة البانر كخلفية والتبويبات داخلها */
     .store-header {
       position: sticky; top: 0; z-index: 60;
-      background: linear-gradient(125deg, #071630 0%, #0f2b5b 62%, #b91c1c 100%);
+      background-color: #0f2b5b;
+      background-image: url('./banner-desktop.png'), linear-gradient(125deg, #071630 0%, #0f2b5b 62%, #b91c1c 100%);
       background-size: cover; background-position: center; background-repeat: no-repeat;
       border-bottom: 1px solid rgba(255,255,255,0.16);
       box-shadow: 0 12px 32px -6px rgba(7, 22, 48, 0.38);
       padding: 8px 0 12px;
-      position: sticky;
     }
-    .store-header.has-banner-bg::before {
+    @media (max-width: 640px) {
+      .store-header {
+        background-image: url('./banner-mobile.png'), linear-gradient(125deg, #071630 0%, #0f2b5b 62%, #b91c1c 100%);
+      }
+    }
+    .store-header::before {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(7,16,32,0.45) 0%, rgba(7,16,32,0.68) 100%);
+      background: linear-gradient(180deg, rgba(7,16,32,0.40) 0%, rgba(7,16,32,0.62) 100%);
       pointer-events: none; z-index: 0;
     }
     .store-header > .container { position: relative; z-index: 1; }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap; }
     .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; min-width: 0; flex-shrink: 0; }
     .brand-logo {
-      height: 76px; width: auto; background: transparent; border: none; padding: 0;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      filter: drop-shadow(0 0 6px rgba(255,255,255,0.95)) drop-shadow(0 0 14px rgba(255,255,255,0.85));
+      height: 110px; width: auto; border: none;
+     
     }
-    .brand-logo img, .brand-logo svg { height: 100%; width: auto; object-fit: contain; display: block; background: transparent; }
+    .store-header.has-banner-bg::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(7,16,32,0.45) 0%, rgba(7,16,32,0.68) 100%);
+      pointer-events: none; z-index: 0;
+    }
+    .
+ img, .brand-logo svg { height: 100%; width: auto; object-fit: contain; display: block; background: transparent; }
     .header-actions { display: flex; align-items: center; gap: 6px; position: relative; flex-shrink: 0; }
     .lang-select { padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--bg-elevated); font-size: 11px; font-weight: 800; cursor: pointer; }
     .cart-btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(15,43,91,0.92); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
@@ -159,7 +168,7 @@
       .header-actions { order: 3; }
     }
     @media (max-width: 640px) {
-      .brand-logo { height: 42px; filter: drop-shadow(0 0 4px rgba(255,255,255,0.95)) drop-shadow(0 0 9px rgba(255,255,255,0.75)); }
+      .brand-logo { height: 42px; padding: 2px 6px; filter: drop-shadow(0 0 4px rgba(255,255,255,0.95)) drop-shadow(0 0 9px rgba(255,255,255,0.75)); }
       .cart-text-label { display: none; }
       .cart-btn { padding: 6px 10px; font-size: 11px; }
       .icon-btn { width: 34px; height: 34px; font-size: 15px; }
@@ -753,30 +762,6 @@
       '56 - جانت','57 - المغير','58 - المنيعة'
     ];
 
-    // الشعار الرسمي الثابت GST مطابق تماماً للصورة المرفقة
-    const FIXED_GST_LOGO_SVG = `<svg viewBox="0 0 420 135" xmlns="http://www.w3.org/2000/svg" style="height:100%;width:auto;display:block;background:transparent;">
-      <defs>
-        <linearGradient id="gstRedShade" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#df2935"/>
-          <stop offset="100%" stop-color="#b91c1c"/>
-        </linearGradient>
-        <linearGradient id="gstBlueShade" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#0b3a66"/>
-          <stop offset="100%" stop-color="#07284a"/>
-        </linearGradient>
-      </defs>
-      <!-- حرف G -->
-      <path d="M126 24 L54 24 Q24 24 24 54 L24 72 Q24 100 54 100 L98 100 L126 78 L126 56 L92 56 L66 76 L88 76 L88 82 L56 82 Q44 82 44 70 L44 54 Q44 42 56 42 L106 42 Z" fill="#C81E24"/>
-      <!-- حرف S - النصف العلوي الأحمر مع السهم المائل -->
-      <path d="M276 16 L216 40 L236 24 L178 24 Q142 24 142 46 Q142 66 172 68 L206 48 Q186 48 180 48 Q166 48 166 42 Q166 36 180 36 L220 36 L276 16 Z" fill="url(#gstRedShade)"/>
-      <!-- حرف S - النصف السفلي الأزرق مع السهم المائل -->
-      <path d="M116 108 L178 82 L158 100 L218 100 Q256 100 256 76 Q256 56 226 54 L190 74 Q212 74 218 74 Q232 74 232 82 Q232 88 216 88 L174 88 L116 108 Z" fill="url(#gstBlueShade)"/>
-      <!-- حرف T -->
-      <path d="M276 24 L374 24 Q394 24 396 42 L348 42 L348 100 L322 100 L322 42 L254 42 Z" fill="url(#gstBlueShade)"/>
-      <!-- النص السفلي -->
-      <text x="210" y="124" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#1e293b" letter-spacing="1.6">GROUPE SOLUTIONS TECHNIQUES</text>
-    </svg>`;
-
     const I18N = {
       ar: {
         searchPlaceholder: 'ابحث عن ديجونكتور، كابل، كاميرا، راوتر...',
@@ -978,7 +963,7 @@
     let albumAutoTimer = null;
     let deferredInstallPrompt = null;
 
-    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstallPrompt = e; });
+    window.addEventListener('beforeinstallprompt', e => { deferredInstallPrompt = e; });
     async function installPWAApp() {
       document.getElementById('profile-dropdown')?.classList.add('hidden');
       if (deferredInstallPrompt) {
@@ -986,7 +971,7 @@
         await deferredInstallPrompt.userChoice;
         deferredInstallPrompt = null;
       } else {
-        showToast(currentLang === 'ar' ? 'على iPhone: اضغط مشاركة ثم "إضافة إلى الشاشة الرئيسية". على أندرويد: ارفع الموقع على HTTPS للتثبيت.' : 'Use your browser menu to Add to Home Screen.', 'info');
+        showToast(currentLang === 'ar' ? 'على iPhone: اضغط مشاركة ثم "إضافة إلى الشاشة الرئيسية". على أندرويد: من قائمة المتصفح اختر "تثبيت التطبيق".' : 'Use your browser menu to Add to Home Screen.', 'info');
       }
     }
 
@@ -1686,16 +1671,15 @@
 
     function applyStoreBranding() {
       const footerNameEl = document.getElementById('footer-store-name'); if (footerNameEl) footerNameEl.textContent = storeName;
-      ['header-brand-logo','admin-brand-logo','auth-brand-logo'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = FIXED_GST_LOGO_SVG; });
-      const headerEl = document.getElementById('store-header');
-      if (headerEl) {
-        if (storeBannerData) { headerEl.style.backgroundImage = `url('${storeBannerData}')`; headerEl.classList.add('has-banner-bg'); }
-        else { headerEl.style.backgroundImage = ''; headerEl.classList.remove('has-banner-bg'); }
-      }
+      ['header-brand-logo','admin-brand-logo','auth-brand-logo'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = `<img src="./logo.png" alt="GST - Groupe Solutions Techniques" style="height:100%;width:auto;max-width:180px;object-fit:contain;display:block;" onerror="this.style.display='none';this.parentNode.textContent='';" />`;
+      });
       const prevEl = document.getElementById('settings-banner-preview'), phEl = document.getElementById('settings-banner-placeholder');
       if (prevEl && phEl) {
-        if (storeBannerData) { prevEl.src = storeBannerData; prevEl.classList.remove('hidden'); phEl.classList.add('hidden'); }
-        else { prevEl.src = ''; prevEl.classList.add('hidden'); phEl.classList.remove('hidden'); }
+        prevEl.src = './banner-desktop.png';
+        prevEl.classList.remove('hidden');
+        phEl.classList.add('hidden');
       }
       const wa = 'https://wa.me/' + normalizeWA(storeWhatsApp);
       const waFooterEl = document.getElementById('footer-whatsapp-link'); if (waFooterEl) waFooterEl.href = wa;
@@ -1722,7 +1706,7 @@
       await cloudLoadState();
     });
   </script>
-<script>
+  <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
