@@ -1180,7 +1180,7 @@ html[dir="ltr"] .brand-logo {
       const acct = currentCustomer || (currentProfile ? { name: currentProfile.full_name || '', phone: currentProfile.phone || '', wilaya: currentProfile.wilaya || '' } : null);
       const wilayaOpts = enabledWilayas.map(w => `<option value="${w}" ${acct && acct.wilaya === w ? 'selected' : ''}>${w}</option>`).join('');
       const out = Number(p.stock) <= 0;
-      const waText = encodeURIComponent(banned ? p.name : `${p.name} (x${modalDetailQty})`);
+ const waText = encodeURIComponent(banned ? p.name : `السلام عليكم، أريد الاستفسار عن الطلبية:\n${p.name} (x${modalDetailQty})`);
 
       document.getElementById('product-details-content').innerHTML = `
         <div class="grid-2 grid-2-stack" style="gap:16px;">
