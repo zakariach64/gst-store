@@ -143,22 +143,26 @@
     .store-header > .container { position: relative; z-index: 1; }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap; }
     .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; min-width: 0; flex-shrink: 0; }
-   .brand-logo {
-  height: 140px; /* غيّر هذا الرقم لتكبير أو تصغير اللوغو */
-  width: auto;
-  max-width: 500px; /* يحد من تمدده أفقياً حتى لا يضغط على شريط البحث */
-  object-fit: contain;
-  border: none;
-  flex-shrink: 0;
-  align-self: center;
+
+.brand-logo {
+  height: 70px;
+  padding: 2px 6px;
+  transform: translateX(26px) scale(2.1);
+  transform-origin: right center;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,0.95)) drop-shadow(0 0 9px rgba(255,255,255,0.75));
 }
-    .store-header.has-banner-bg::before {
+html[dir="ltr"] .brand-logo {
+  transform: translateX(-12px) scale(2.3);
+  transform-origin: left center;
+}
+
+
+ .store-header.has-banner-bg::before {
       content: ""; position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(7,16,32,0.45) 0%, rgba(7,16,32,0.68) 100%);
       pointer-events: none; z-index: 0;
     }
-    .
- img, .brand-logo svg { height: 100%; width: auto; object-fit: contain; display: block; background: transparent; }
+    .brand-logo img, .brand-logo svg { height: 100%; width: auto; object-fit: contain; display: block; background: transparent; }
     .header-actions { display: flex; align-items: center; gap: 6px; position: relative; flex-shrink: 0; }
     .lang-select { padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--bg-elevated); font-size: 11px; font-weight: 800; cursor: pointer; }
     .cart-btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(15,43,91,0.92); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
@@ -173,17 +177,12 @@
       .header-actions { order: 3; }
     }
     @media (max-width: 640px) {
-.brand-logo {
-  height: 42px;
-  padding: 2px 6px;
-  transform: translateX(12px) scale(2.3);
-  transform-origin: right center;
-  filter: drop-shadow(0 0 4px rgba(255,255,255,0.95)) drop-shadow(0 0 9px rgba(255,255,255,0.75));
-}
-html[dir="ltr"] .brand-logo {
-  transform: translateX(-12px) scale(2.3);
-  transform-origin: left center;
-}
+      .brand-logo {
+        height: 42px;
+        padding: 2px 6px;
+        transform: translateX(12px) scale(2.3);
+        transform-origin: right center;
+      }
       .cart-text-label { display: none; }
       .cart-btn { padding: 6px 10px; font-size: 11px; }
       .icon-btn { width: 34px; height: 34px; font-size: 15px; }
@@ -208,7 +207,7 @@ html[dir="ltr"] .brand-logo {
     body.dark .ali-search-input { color: #f8fafc; }
     .ali-lens-btn { width: 34px; height: 34px; border-radius: 9999px; border: none; background: transparent; color: #0f172a; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
     body.dark .ali-lens-btn { color: #e2e8f0; }
-    .ali-search-btn { height: 34px; padding: 0 16px; border-radius: 9999px; border: none; background: #0f172a; color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .ali-search-btn { height: 34px; padding: 0 16px; border-radius: 9999px; border: none; background: #0f2b5b; color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
     body.dark .ali-search-btn { background: #1d4ed8; }
 
     .store-section-tabs {
@@ -275,7 +274,7 @@ html[dir="ltr"] .brand-logo {
     .modal-close { position: absolute; top: 12px; left: 12px; width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--bg-elevated); cursor: pointer; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
     html[dir="ltr"] .modal-close { left: auto; right: 12px; }
     .auth-brand-header { text-align: center; padding: 8px 0 14px; }
-    .auth-brand-icon { height: 56px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 0 6px rgba(255,255,255,0.9)); }
+    .auth-brand-icon { height: 56px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--bg-elevated); border: 1px solid var(--border-soft); margin-bottom: 14px; }
     .auth-tab { padding: 9px; border: none; border-radius: 11px; background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 800; cursor: pointer; }
     .auth-tab.active { background: var(--bg-card); color: var(--accent-text); }
@@ -754,6 +753,7 @@ html[dir="ltr"] .brand-logo {
       </form>
     </div>
     <div class="drawer-footer space-y-2">
+      <div id="cart-discount-row" class="flex items-center justify-between text-xs hidden" style="color:var(--danger-text);font-weight:800;"><span data-i18n="discountLabel">تم خصم (توفير الجملة)</span><span id="cart-discount">-0 د.ج</span></div>
       <div class="flex items-center justify-between text-xs text-muted"><span data-i18n="subtotalLabel">المجموع الفرعي</span><span id="cart-subtotal">0 د.ج</span></div>
       <div class="flex items-center justify-between text-xs text-muted"><span data-i18n="deliveryFeeLabel">سعر التوصيل</span><span id="cart-delivery-fee">0 د.ج</span></div>
       <div class="flex items-center justify-between text-sm font-bold"><span data-i18n="finalTotalLabel">الإجمالي النهائي</span><span id="cart-total" style="color:var(--accent-text);">0 د.ج</span></div>
@@ -793,7 +793,7 @@ html[dir="ltr"] .brand-logo {
         language: '🌐 اللغة', installApp: '📲 تثبيت التطبيق', darkMode: '🌙 الوضع المظلم', logout: '🚪 تسجيل الخروج',
         noProducts: 'لا توجد منتجات حالياً.', noServices: 'لا توجد خدمات حالياً.',
         noOrders: 'لا توجد طلبات مسجلة حالياً.', noComments: 'لا توجد تعليقات حالياً.',
-        emptyCart: 'السلة فارغة', subtotalLabel: 'المجموع الفرعي', deliveryFeeLabel: 'سعر التوصيل',
+        emptyCart: 'السلة فارغة', discountLabel: 'تم خصم (توفير الجملة)', subtotalLabel: 'المجموع الفرعي', deliveryFeeLabel: 'سعر التوصيل',
         finalTotalLabel: 'الإجمالي النهائي', confirmOrderBtn: 'تأكيد وإرسال الطلب',
         requestService: '🛠️ طلب الخدمة', whatsapp: '💬 واتساب', photosCount: 'صور',
         cancelOrder: 'إلغاء الطلب', deleteOrder: 'حذف الطلب',
@@ -847,7 +847,7 @@ html[dir="ltr"] .brand-logo {
         language: '🌐 Langue', installApp: "📲 Installer l'app", darkMode: '🌙 Mode sombre', logout: '🚪 Déconnexion',
         noProducts: 'Aucun produit disponible.', noServices: 'Aucun service disponible.',
         noOrders: 'Aucune commande enregistrée.', noComments: 'Aucun commentaire.',
-        emptyCart: 'Le panier est vide', subtotalLabel: 'Sous-total', deliveryFeeLabel: 'Livraison',
+        emptyCart: 'Le panier est vide', discountLabel: 'Remise gros (Économie)', subtotalLabel: 'Sous-total', deliveryFeeLabel: 'Livraison',
         finalTotalLabel: 'Total final', confirmOrderBtn: 'Confirmer la commande',
         requestService: '🛠️ Demander', whatsapp: '💬 WhatsApp', photosCount: 'photos',
         cancelOrder: 'Annuler', deleteOrder: 'Supprimer',
@@ -901,7 +901,7 @@ html[dir="ltr"] .brand-logo {
         language: '🌐 Language', installApp: '📲 Install App', darkMode: '🌙 Dark Mode', logout: '🚪 Logout',
         noProducts: 'No products available.', noServices: 'No services available.',
         noOrders: 'No orders found.', noComments: 'No comments yet.',
-        emptyCart: 'Your cart is empty', subtotalLabel: 'Subtotal', deliveryFeeLabel: 'Delivery',
+        emptyCart: 'Your cart is empty', discountLabel: 'Wholesale Discount', subtotalLabel: 'Subtotal', deliveryFeeLabel: 'Delivery',
         finalTotalLabel: 'Final Total', confirmOrderBtn: 'Confirm Order',
         requestService: '🛠️ Request Service', whatsapp: '💬 WhatsApp', photosCount: 'photos',
         cancelOrder: 'Cancel Order', deleteOrder: 'Delete Order',
@@ -1177,10 +1177,16 @@ html[dir="ltr"] .brand-logo {
       const p = products.find(x => x.id === modalDetailProductId); if (!p) return;
       const banned = isAccountBanned();
       const pricing = getEffectivePricing(p, modalDetailQty);
+      const itemRetail = Number(p.retailPrice || 0) * modalDetailQty;
+      const itemSaved = pricing.isWholesale ? Math.max(0, (Number(p.retailPrice || 0) - Number(p.wholesalePrice || 0)) * modalDetailQty) : 0;
+      const itemPct = (itemSaved > 0 && itemRetail > 0) ? Math.round((itemSaved / itemRetail) * 100) : 0;
+      const discountBadge = itemSaved > 0
+        ? `<div style="margin-top:6px;font-size:11px;font-weight:800;color:var(--danger-text);background:var(--danger-bg);padding:3px 9px;border-radius:8px;display:inline-flex;align-items:center;gap:4px;">تم خصم ${formatPrice(itemSaved)} (${itemPct}%)</div>`
+        : '';
       const acct = currentCustomer || (currentProfile ? { name: currentProfile.full_name || '', phone: currentProfile.phone || '', wilaya: currentProfile.wilaya || '' } : null);
       const wilayaOpts = enabledWilayas.map(w => `<option value="${w}" ${acct && acct.wilaya === w ? 'selected' : ''}>${w}</option>`).join('');
       const out = Number(p.stock) <= 0;
- const waText = encodeURIComponent(banned ? p.name : `السلام عليكم، أريد الاستفسار عن الطلبية:\n${p.name} (x${modalDetailQty})`);
+      const waText = encodeURIComponent(banned ? p.name : `السلام عليكم، أريد الاستفسار عن الطلبية:\n${p.name} (x${modalDetailQty})`);
 
       document.getElementById('product-details-content').innerHTML = `
         <div class="grid-2 grid-2-stack" style="gap:16px;">
@@ -1197,6 +1203,7 @@ html[dir="ltr"] .brand-logo {
                 <div>
                   <div style="font-size:18px;font-weight:900;color:var(--accent-text);">${formatPrice(pricing.unitPrice * modalDetailQty)}</div>
                   <div class="text-xs text-muted">${formatPrice(pricing.unitPrice)} / u • (+${pricing.minQty}): ${formatPrice(p.wholesalePrice)}</div>
+                  ${discountBadge}
                 </div>
                 <div class="qty-box">
                   <button type="button" class="qty-btn" onclick="changeModalQty(-1)">-</button>
@@ -1273,6 +1280,7 @@ html[dir="ltr"] .brand-logo {
         await cloudLoadState(); setAdminTab('overview'); return;
       }
       currentCustomer = { id: data.user.id, name: prof?.full_name || id, phone: prof?.phone || id, wilaya: prof?.wilaya || '', banned: Boolean(prof?.banned) };
+      applyStoreBranding();
       closeModal('account-modal'); renderStoreProducts(); showToast(currentCustomer.name, 'success');
     }
     async function handleRegisterCustomer(e) {
@@ -1283,11 +1291,12 @@ html[dir="ltr"] .brand-logo {
       const { data, error } = await sb.auth.signUp({ email: phone + '@gst.dz', password: pass, options: { data: { full_name: name, phone, wilaya } } });
       if (error) { showToast(error.message, 'error'); return; }
       currentCustomer = { id: data.user?.id, name, phone, wilaya, banned: false };
+      applyStoreBranding();
       closeModal('account-modal'); showToast('✓', 'success');
     }
     function switchToAdmin() { document.getElementById('profile-dropdown').classList.add('hidden'); document.getElementById('store-view').classList.add('hidden'); document.getElementById('admin-view').classList.remove('hidden'); setAdminTab('overview'); }
     function switchToStore() { document.getElementById('admin-view').classList.add('hidden'); document.getElementById('store-view').classList.remove('hidden'); }
-    async function logoutCustomer() { await sb.auth.signOut(); currentCustomer = null; currentProfile = null; isAdminLoggedIn = false; document.getElementById('profile-dropdown').classList.add('hidden'); renderStoreProducts(); }
+    async function logoutCustomer() { await sb.auth.signOut(); currentCustomer = null; currentProfile = null; isAdminLoggedIn = false; applyStoreBranding(); document.getElementById('profile-dropdown').classList.add('hidden'); renderStoreProducts(); }
     async function logoutAdmin() { await logoutCustomer(); switchToStore(); }
     function openMyProfile() {
       document.getElementById('profile-dropdown').classList.add('hidden');
@@ -1379,25 +1388,45 @@ html[dir="ltr"] .brand-logo {
     function closeCart() { document.getElementById('cart-backdrop').classList.add('hidden'); document.getElementById('cart-drawer').classList.add('hidden'); }
     function renderCart() {
       const listEl = document.getElementById('cart-items-list'), formEl = document.getElementById('cart-checkout-form');
+      const discountRow = document.getElementById('cart-discount-row'), discountEl = document.getElementById('cart-discount');
       if (!cart.length) {
         listEl.innerHTML = `<div class="text-muted text-sm" style="text-align:center;padding:24px;">${t('emptyCart')}</div>`;
         formEl.classList.add('hidden');
+        if (discountRow) discountRow.classList.add('hidden');
         document.getElementById('cart-subtotal').textContent = formatPrice(0);
         document.getElementById('cart-delivery-fee').textContent = formatPrice(0);
         document.getElementById('cart-total').textContent = formatPrice(0);
         return;
       }
       formEl.classList.remove('hidden');
-      let sub = 0;
+      let sub = 0, totalDiscount = 0, retailSub = 0;
       listEl.innerHTML = cart.map(ci => {
         const p = products.find(x => x.id === ci.id); if (!p) return '';
-        const pr = getEffectivePricing(p, ci.qty); sub += pr.unitPrice * ci.qty;
+        const pr = getEffectivePricing(p, ci.qty);
+        sub += pr.unitPrice * ci.qty;
+        const itemRetail = Number(p.retailPrice || 0) * ci.qty;
+        retailSub += itemRetail;
+        const itemSaved = pr.isWholesale ? Math.max(0, (Number(p.retailPrice || 0) - Number(p.wholesalePrice || 0)) * ci.qty) : 0;
+        const itemPct = (itemSaved > 0 && itemRetail > 0) ? Math.round((itemSaved / itemRetail) * 100) : 0;
+        totalDiscount += itemSaved;
+        const discountBadge = itemSaved > 0
+          ? `<div style="margin-top:4px;font-size:10px;font-weight:800;color:var(--danger-text);background:var(--danger-bg);padding:2px 7px;border-radius:7px;display:inline-flex;align-items:center;gap:4px;">تم خصم ${formatPrice(itemSaved)} (${itemPct}%)</div>`
+          : '';
         return `<div style="padding:10px;border:1px solid var(--border-soft);border-radius:12px;background:var(--bg-elevated);" class="flex items-center justify-between gap-2">
-          <div style="min-width:0;flex:1;"><div style="font-size:12px;font-weight:800;">${p.name}</div><div class="text-xs text-muted">${formatPrice(pr.unitPrice)} × ${ci.qty}</div></div>
+          <div style="min-width:0;flex:1;"><div style="font-size:12px;font-weight:800;">${p.name}</div><div class="text-xs text-muted">${formatPrice(pr.unitPrice)} × ${ci.qty}</div>${discountBadge}</div>
           <div class="flex items-center gap-1"><div class="qty-box"><button type="button" class="qty-btn" onclick="updateCartQty('${p.id}',-1)">-</button><span>${ci.qty}</span><button type="button" class="qty-btn" onclick="updateCartQty('${p.id}',1)">+</button></div><button type="button" class="btn btn-danger btn-sm" onclick="removeFromCart('${p.id}')">🗑️</button></div>
         </div>`;
       }).join('');
       const w = document.getElementById('co-wilaya').value || enabledWilayas[0] || '', dt = document.getElementById('co-delivery-type').value, fee = getDeliveryFee(w, dt);
+      if (discountRow && discountEl) {
+        if (totalDiscount > 0) {
+          const totalPct = retailSub > 0 ? Math.round((totalDiscount / retailSub) * 100) : 0;
+          discountEl.textContent = `-${formatPrice(totalDiscount)} (${totalPct}%)`;
+          discountRow.classList.remove('hidden');
+        } else {
+          discountRow.classList.add('hidden');
+        }
+      }
       document.getElementById('cart-subtotal').textContent = formatPrice(sub);
       document.getElementById('cart-delivery-fee').textContent = formatPrice(fee);
       document.getElementById('cart-total').textContent = formatPrice(sub + fee);
@@ -1696,7 +1725,11 @@ html[dir="ltr"] .brand-logo {
         prevEl.classList.remove('hidden');
         phEl.classList.add('hidden');
       }
-      const wa = 'https://wa.me/' + normalizeWA(storeWhatsApp);
+      const acct = currentCustomer || (currentProfile ? { name: currentProfile.full_name || '', phone: currentProfile.phone || '' } : null);
+      const waMsg = (acct && (acct.name || acct.phone))
+        ? `مرحباً GST، أنا العميل ${acct.name || ''} (${acct.phone || ''}). أود الاستفسار والمساعدة.`
+        : `مرحباً GST، أود الاستفسار والمساعدة.`;
+      const wa = 'https://wa.me/' + normalizeWA(storeWhatsApp) + '?text=' + encodeURIComponent(waMsg);
       const waFooterEl = document.getElementById('footer-whatsapp-link'); if (waFooterEl) waFooterEl.href = wa;
       const waFloatEl = document.getElementById('floating-whatsapp-btn'); if (waFloatEl) waFloatEl.href = wa;
     }
