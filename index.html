@@ -143,10 +143,15 @@
     .store-header > .container { position: relative; z-index: 1; }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap; }
     .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; min-width: 0; flex-shrink: 0; }
-    .brand-logo {
-      height: 110px; width: auto; border: none;
-     
-    }
+   .brand-logo {
+  height: 140px; /* غيّر هذا الرقم لتكبير أو تصغير اللوغو */
+  width: auto;
+  max-width: 500px; /* يحد من تمدده أفقياً حتى لا يضغط على شريط البحث */
+  object-fit: contain;
+  border: none;
+  flex-shrink: 0;
+  align-self: center;
+}
     .store-header.has-banner-bg::before {
       content: ""; position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(7,16,32,0.45) 0%, rgba(7,16,32,0.68) 100%);
